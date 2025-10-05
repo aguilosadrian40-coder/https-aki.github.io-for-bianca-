@@ -1,0 +1,64 @@
+                                      <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>For You — A Little Surprise</title>
+    <style>
+        :root{
+            --bg:#001f3f;
+            --card:#003366;
+            --accent:#00bfff;
+            --accent-2:#1e90ff;
+            --muted:#a7c7e7;
+            --glass: rgba(255,255,255,0.04);
+            --radius:18px;
+            font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Noto Sans,Arial;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #000814 100%);color:#e6eef5;text-align:center}
+        .container{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;}
+        .heart-btn{background:var(--accent);border:none;border-radius:50%;width:100px;height:100px;font-size:36px;color:white;cursor:pointer;box-shadow:0 0 20px var(--accent-2);transition:transform 0.3s, box-shadow 0.3s;}
+        .heart-btn:hover{transform:scale(1.1);box-shadow:0 0 40px var(--accent-2);}
+        .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,40,0.8);z-index:40}
+        .modal{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.05));padding:20px;border-radius:var(--radius);max-width:600px;color:#fff;box-shadow:0 0 50px rgba(0,0,255,0.3);}
+        .close{margin-top:15px;background:var(--accent);border:none;padding:10px 20px;border-radius:12px;color:white;cursor:pointer;}
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2023/03/07/audio_65593c6e32.mp3?filename=romantic-guitar-145138.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>For My Love 💙</h1>
+        <p>Click the heart to reveal your surprise!</p>
+        <button class="heart-btn" id="surpriseBtn">💙</button>
+    </div>
+
+    <div class="modal-backdrop" id="modal">
+        <div class="modal">
+            <h2>HIII MY BABY BIANCA!,</h2>
+            <p>I just wanted to remind you how amazing you are. You have this quiet kind of magic that makes everything feel lighter and brighter, and I’m really grateful to know you. I hope today treats you gently, because you deserve all the warmth and kindness you give to everyone else. 💖</p>
+            <button class="close" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const modal = document.getElementById('modal');
+        const btn = document.getElementById('surpriseBtn');
+        const closeBtn = document.getElementById('closeModal');
+
+        btn.addEventListener('click', ()=>{
+            music.play();
+            modal.style.display='flex';
+        });
+
+        closeBtn.addEventListener('click', ()=>{
+            modal.style.display='none';
+            music.pause();
+        });
+    </script>
+</body>
+</html>
